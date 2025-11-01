@@ -1,0 +1,14 @@
+GET http://localhost:3000/health
+###
+GET http://localhost:3000/ready
+
+###
+GET http://localhost:3000/api/service-1/demo
+###
+GET http://localhost:3000/api/service-2/demo
+###
+GET http://localhost:3000/api/service-3/demo
+###
+GET http://localhost:3000/api/service-4/demo
+###
+GET http://localhost:3000/api/service-5/demo

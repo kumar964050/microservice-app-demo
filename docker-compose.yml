@@ -1,0 +1,65 @@
+version: "3.9"
+
+services:
+  api-gateway:
+    build: ./api-gateway
+    container_name: api_gateway
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./api-gateway/.env
+    depends_on:
+      - service1
+      - service2
+      - service3
+      - service4
+      - service5
+      - web-client
+
+  service1:
+    build: ./services/service-1
+    container_name: service_1
+    env_file:
+      - ./services/service-1/.env
+    ports:
+      - "3001:3001"
+
+  service2:
+    build: ./services/service-2
+    container_name: service_2
+    env_file:
+      - ./services/service-2/.env
+    ports:
+      - "3002:3002"
+
+  service3:
+    build: ./services/service-3
+    container_name: service_3
+    env_file:
+      - ./services/service-3/.env
+    ports:
+      - "3003:3003"
+
+  service4:
+    build: ./services/service-4
+    container_name: service_4
+    env_file:
+      - ./services/service-4/.env
+    ports:
+      - "3004:3004"
+
+  service5:
+    build: ./services/service-5
+    container_name: service_5
+    env_file:
+      - ./services/service-5/.env
+    ports:
+      - "3005:3005"
+
+  web-client:
+    build: ./clients/web-client
+    container_name: web_client
+    ports:
+      - "5006:5006" # Vite default dev server
+    environment:
+      - VITE_API_URL=http://localhost:3000
